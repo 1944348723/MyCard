@@ -9,7 +9,7 @@
 ## Tasks
 
 - [ ] 1. 建立程序集边界与确定性基础设施
-  - [ ] 1.1 创建 Unity 侧程序集与目录骨架
+  - [x] 1.1 创建 Unity 侧程序集与目录骨架
     - 按设计的目录结构创建 `Assets/Scripts/Core`、`Protocol`、`AI`、`Client` 及其子目录
     - 创建 4 个 asmdef：`MyCard.Core`、`MyCard.Protocol`、`MyCard.AI` 设置 `noEngineReferences: true`，`MyCard.Client` 引用前三者
     - 在 `Packages/manifest.json` 中加入 `com.unity.nuget.newtonsoft-json`
