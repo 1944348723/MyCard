@@ -16,7 +16,7 @@
     - 创建 `Assets/Tests/EditMode` 与 `MyCard.Client.Tests.asmdef`
     - _Requirements: 10.1_
 
-  - [ ] 1.2 创建服务端与测试工程
+  - [x] 1.2 创建服务端与测试工程
     - 创建 `MyCard.Server.sln`、`Server/MyCard.ServerLogic`、`Server/MyCard.Server`、`Tests/MyCard.Core.Tests`、`Tests/MyCard.ServerLogic.Tests`
     - 各 csproj 以 `<Compile Include="../../Assets/Scripts/.../**/*.cs">` glob 引用共享源码，目标框架 `net8.0`
     - 测试工程引入 xUnit 与 CsCheck 包引用

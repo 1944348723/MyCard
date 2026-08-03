@@ -1,0 +1,25 @@
+<Project Sdk="Microsoft.NET.Sdk">
+
+  <PropertyGroup>
+    <TargetFramework>net8.0</TargetFramework>
+    <AssemblyName>MyCard.ServerLogic</AssemblyName>
+    <RootNamespace>MyCard.ServerLogic</RootNamespace>
+    <Nullable>enable</Nullable>
+    <!-- Shared source is also compiled by Unity (netstandard2.1 / C# 9 floor),
+         so it must not rely on implicit usings. -->
+    <ImplicitUsings>disable</ImplicitUsings>
+    <GenerateDocumentationFile>false</GenerateDocumentationFile>
+  </PropertyGroup>
+
+  <!--
+    Code sharing: compile the SAME files Unity compiles into MyCard.Core and
+    MyCard.Protocol. Single source of truth, no DLL copying.
+    These globs currently match zero files (Core/Protocol are still empty);
+    a glob with no matches is not an error.
+  -->
+  <ItemGroup>
+    <Compile Include="../../Assets/Scripts/Core/**/*.cs" LinkBase="Shared/Core" />
+    <Compile Include="../../Assets/Scripts/Protocol/**/*.cs" LinkBase="Shared/Protocol" />
+  </ItemGroup>
+
+</Project>

@@ -75,3 +75,16 @@ crashlytics-build.properties
 /[Aa]ssets/[Ss]treamingAssets/aa/*
 
 # End of https://www.toptal.com/developers/gitignore/api/unity
+
+### MyCard: hand-authored .NET server & test projects ###
+# The Unity template above ignores all *.csproj / *.sln because Unity regenerates
+# them. The Server/ and Tests/ projects are authored by hand and must be tracked.
+!MyCard.Server.sln
+!/Server/**/*.csproj
+!/Tests/**/*.csproj
+
+# Build output for those projects (the template's /[Oo]bj/ only matches the root).
+/Server/**/[Oo]bj/
+/Server/**/[Bb]in/
+/Tests/**/[Oo]bj/
+/Tests/**/[Bb]in/
