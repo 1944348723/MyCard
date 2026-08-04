@@ -28,7 +28,7 @@
     - _Requirements: 4.9_
 
 - [ ] 2. 实现卡牌定义、解析与序列化
-  - [ ] 2.1 定义卡牌数据模型
+  - [x] 2.1 定义卡牌数据模型
     - 在 `Core/Cards` 实现 `CardType`、`Rarity`、`HeroClass` 枚举与 `CardDefinition`（含字段长度与数值范围约束常量）、`TargetRule`
     - 实现 `CardPool`（按 `CardId` 排序视图）、`CardIndexRegistry`（序号派生）与 `PoolFingerprint`（有序 ID 拼接的 FNV-1a 32 位摘要）
     - _Requirements: 1.1, 1.2, 1.3_
