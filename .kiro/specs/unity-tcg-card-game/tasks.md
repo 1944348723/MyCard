@@ -8,7 +8,7 @@
 
 ## Tasks
 
-- [ ] 1. 建立程序集边界与确定性基础设施
+- [x] 1. 建立程序集边界与确定性基础设施
   - [x] 1.1 创建 Unity 侧程序集与目录骨架
     - 按设计的目录结构创建 `Assets/Scripts/Core`、`Protocol`、`AI`、`Client` 及其子目录
     - 创建 4 个 asmdef：`MyCard.Core`、`MyCard.Protocol`、`MyCard.AI` 设置 `noEngineReferences: true`，`MyCard.Client` 引用前三者
@@ -22,7 +22,7 @@
     - 测试工程引入 xUnit 与 CsCheck 包引用
     - _Requirements: 10.1_
 
-  - [ ] 1.3 实现确定性随机源
+  - [x] 1.3 实现确定性随机源
     - 在 `Core/Rng` 实现 PCG32 `MatchRandom`（含状态克隆）与 Fisher–Yates 洗牌
     - 禁止 `System.Random`/`UnityEngine.Random`/`DateTime.Now`/`Guid.NewGuid`，随机取值只来自 `MatchRandom`
     - _Requirements: 4.9_
