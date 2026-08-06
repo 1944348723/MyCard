@@ -21,5 +21,8 @@
     <Compile Include="../../Assets/Scripts/Core/**/*.cs" LinkBase="Shared/Core" />
     <Compile Include="../../Assets/Scripts/Protocol/**/*.cs" LinkBase="Shared/Protocol" />
   </ItemGroup>
+  <ItemGroup>
+    <PackageReference Include="Newtonsoft.Json" Version="13.0.3" />
+  </ItemGroup>
 
 </Project>

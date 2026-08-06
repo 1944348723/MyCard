@@ -33,7 +33,7 @@
     - 实现 `CardPool`（按 `CardId` 排序视图）、`CardIndexRegistry`（序号派生）与 `PoolFingerprint`（有序 ID 拼接的 FNV-1a 32 位摘要）
     - _Requirements: 1.1, 1.2, 1.3_
 
-  - [ ] 2.2 实现 Card_Parser
+  - [x] 2.2 实现 Card_Parser
     - 解析 JSON Lines：忽略空行与 `#` 注释行但保留行号；未知字段视为 `UnknownField` 错误
     - 全量校验后一次性返回全部 `ParseError`（行号、卡牌 ID、字段名、错误类别），失败时不产出部分结果
     - 校验缺字段、数值越界、枚举非法、重复卡牌 ID（列出各次出现行号）、Spell/Hero_Power 效果脚本引用非空、效果脚本已注册
