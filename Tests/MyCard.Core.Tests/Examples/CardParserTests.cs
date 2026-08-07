@@ -324,6 +324,46 @@ namespace MyCard.Core.Tests.Examples
         }
 
         [Fact]
+        public void A_Literal_Unpaired_Surrogate_Is_Reported_As_Malformed()
+        {
+            // Requirement 1.1 requires well-formed UTF-16. The name below carries a literal
+            // lone high surrogate, which the JSON reader passes through; it is reported
+            // rather than thrown out of the parse, so the rest of the report survives
+            // (Requirement 1.5).
+            string loneSurrogate =
+                "{\"cardId\":\"n_broken\",\"name\":\"河狸\ud83d\",\"text\":\"\",\"manaCost\":2," +
+                "\"type\":\"Minion\",\"rarity\":\"Basic\",\"class\":\"Neutral\",\"effectScriptRef\":\"\"," +
+                "\"baseAttack\":2,\"baseHealth\":3}";
+
+            ParseError error = Single(NewParser().Parse(Text(loneSurrogate)));
+
+            Assert.Equal("n_broken", error.CardId);
+            Assert.Equal(CardFieldNames.Name, error.FieldName);
+            Assert.Equal(ParseErrorKind.Malformed, error.Kind);
+        }
+
+        [Fact]
+        public void An_Escaped_Unpaired_Surrogate_Is_Substituted_By_The_Reader()
+        {
+            // Documents where the constraint is actually enforced. A \uXXXX escape naming a
+            // lone surrogate never reaches the parser as one: the JSON reader substitutes
+            // U+FFFD, so the entry parses and the card carries the replacement character.
+            // That is lossy, which is exactly why Requirement 1.1 forbids such text at the
+            // model boundary — a legal pool cannot contain a lone surrogate, so the
+            // serializer never emits this escape and the substitution is unreachable from
+            // any legal card.
+            const string escaped =
+                @"{""cardId"":""n_escaped"",""name"":""河狸\ud83d"",""text"":"""",""manaCost"":2," +
+                @"""type"":""Minion"",""rarity"":""Basic"",""class"":""Neutral"",""effectScriptRef"":""""," +
+                @"""baseAttack"":2,""baseHealth"":3}";
+
+            ParseOutcome outcome = NewParser().Parse(Text(escaped));
+
+            Assert.True(outcome.Success);
+            Assert.Equal("河狸\ufffd", outcome.Pool!.GetById("n_escaped").Name);
+        }
+
+        [Fact]
         public void Every_Error_In_The_Text_Is_Reported_And_No_Pool_Is_Produced()
         {
             const string badEnum =

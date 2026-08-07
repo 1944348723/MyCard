@@ -118,6 +118,15 @@ namespace MyCard.Core.Cards
                     "Mana cost must be " + CardLimits.ManaCostMin + ".." + CardLimits.ManaCostMax + ".");
             }
 
+            // Every string field must be well-formed UTF-16 (Requirement 1.1). Checked
+            // after the length bounds so that the more specific violation is the one
+            // reported, and applied to all four fields because an unpaired surrogate is
+            // lost on a file round trip wherever it sits (Requirement 1.9).
+            ValidateWellFormed(nameof(cardId), cardId);
+            ValidateWellFormed(nameof(name), name);
+            ValidateWellFormed(nameof(text), text);
+            ValidateWellFormed(nameof(effectScriptRef), effectScriptRef);
+
             if (CardLimits.RequiresNonEmptyEffectScriptRef(type) && effectScriptRef.Length == 0)
             {
                 throw new ArgumentException(
@@ -230,6 +239,17 @@ namespace MyCard.Core.Cards
         public override string ToString()
         {
             return CardId + " (" + Type + ", " + ManaCost + " mana)";
+        }
+
+        private static void ValidateWellFormed(string parameterName, string value)
+        {
+            if (!CardLimits.IsWellFormedText(value))
+            {
+                throw new ArgumentException(
+                    parameterName + " must be well-formed UTF-16 text: an unpaired surrogate has no "
+                        + "UTF-8 encoding and cannot survive a card data file round trip.",
+                    parameterName);
+            }
         }
 
         private static void ValidateOptional(

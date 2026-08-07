@@ -55,7 +55,7 @@
 
 #### Acceptance Criteria
 
-1. THE Card_Definition SHALL 包含以下字段：卡牌 ID（1 至 64 个字符、在集合内唯一）、名称（1 至 40 个字符）、描述文本（0 至 300 个字符）、法力费用（0 至 30 的整数）、Card_Type（取值为 Minion、Spell、Weapon、Hero_Power 之一）、稀有度（取值为基础、普通、稀有、史诗、传说之一）、职业归属（取值为中立或第 10 条所述 4 个可选职业之一）与效果脚本引用（0 至 64 个字符）。
+1. THE Card_Definition SHALL 包含以下字段：卡牌 ID（1 至 64 个字符、在集合内唯一）、名称（1 至 40 个字符）、描述文本（0 至 300 个字符）、法力费用（0 至 30 的整数）、Card_Type（取值为 Minion、Spell、Weapon、Hero_Power 之一）、稀有度（取值为基础、普通、稀有、史诗、传说之一）、职业归属（取值为中立或第 10 条所述 4 个可选职业之一）与效果脚本引用（0 至 64 个字符），且卡牌 ID、名称、描述文本与效果脚本引用四个字符串字段均 SHALL 为良构 UTF-16 文本（不包含未配对的代理项字符）。
 2. WHERE Card_Type 为 Minion，THE Card_Definition SHALL 额外包含基础攻击力（0 至 99 的整数）与基础生命值（1 至 99 的整数）字段。
 3. WHERE Card_Type 为 Weapon，THE Card_Definition SHALL 额外包含基础攻击力（0 至 99 的整数）与耐久度（1 至 99 的整数）字段。
 4. WHEN 一个符合卡牌数据格式且卡牌条目数量不超过 2000 的文本被提交，THE Card_Parser SHALL 输出条目数量与文本中卡牌条目数量相等、且每个字段值与文本中对应取值相等的 Card_Definition 集合，并将加载状态标记为已成功加载。

@@ -16,11 +16,12 @@ namespace MyCard.Core.Cards
     public enum ParseErrorKind
     {
         /// <summary>
-        /// The text could not be read as the format requires: either the line is not a
-        /// single well-formed JSON object (so no field could be recovered), or a field
-        /// carries a JSON type the schema does not allow (a quoted number where an integer
-        /// belongs). Distinct from <see cref="OutOfRange"/>, which is a well-typed value
-        /// outside the range its field permits.
+        /// The text could not be read as the format requires: the line is not a single
+        /// well-formed JSON object (so no field could be recovered), a field carries a JSON
+        /// type the schema does not allow (a quoted number where an integer belongs), or a
+        /// string field is not well-formed UTF-16 (it contains an unpaired surrogate).
+        /// Distinct from <see cref="OutOfRange"/>, which is a well-typed value outside the
+        /// range its field permits.
         /// </summary>
         Malformed = 0,
 

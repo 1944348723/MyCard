@@ -214,6 +214,72 @@ namespace MyCard.Core.Tests.Examples
         }
 
         [Fact]
+        public void Paired_Surrogates_And_Non_Ascii_Text_Are_Accepted()
+        {
+            // Requirement 1.1 constrains well-formedness, not the alphabet: CJK and astral
+            // characters (a high–low pair) are ordinary card text.
+            CardDefinition card = new CardDefinition(
+                "n_croc", "河狸🐊", "召唤一只 🐊。", 2, CardType.Minion, Rarity.Basic,
+                HeroClass.Neutral, string.Empty, baseAttack: 2, baseHealth: 3);
+
+            Assert.Equal("河狸🐊", card.Name);
+            Assert.Equal("召唤一只 🐊。", card.Text);
+        }
+
+        [Fact]
+        public void Unpaired_Surrogates_Are_Rejected_In_Every_String_Field()
+        {
+            // Requirement 1.1: an unpaired surrogate has no UTF-8 encoding, so a card
+            // carrying one could not survive the file round trip Requirement 1.9 promises.
+            // Rejecting it in the model makes such a card unrepresentable.
+            //
+            // The cases are built here rather than passed through [InlineData]: an
+            // attribute argument is sanitised on its way through assembly metadata, so a
+            // lone surrogate arrives at the test as U+FFFD and the case silently stops
+            // testing what it names.
+            string[] malformedValues =
+            {
+                "\ud800",           // high surrogate with nothing after it
+                "\udc00",           // low surrogate on its own
+                "a\ud800b",         // high surrogate followed by a non-surrogate
+                "\udc00\ud800",     // a reversed pair is still two lone surrogates
+                "🐊\ud83d",         // a valid pair followed by a lone high surrogate
+            };
+
+            foreach (string malformed in malformedValues)
+            {
+                Assert.Throws<ArgumentException>(() => new CardDefinition(
+                    malformed, "河狸", string.Empty, 2, CardType.Minion, Rarity.Basic,
+                    HeroClass.Neutral, string.Empty, baseAttack: 2, baseHealth: 3));
+
+                Assert.Throws<ArgumentException>(() => new CardDefinition(
+                    "n_croc", malformed, string.Empty, 2, CardType.Minion, Rarity.Basic,
+                    HeroClass.Neutral, string.Empty, baseAttack: 2, baseHealth: 3));
+
+                Assert.Throws<ArgumentException>(() => new CardDefinition(
+                    "n_croc", "河狸", malformed, 2, CardType.Minion, Rarity.Basic,
+                    HeroClass.Neutral, string.Empty, baseAttack: 2, baseHealth: 3));
+
+                Assert.Throws<ArgumentException>(() => new CardDefinition(
+                    "m_fireball", "火球术", string.Empty, 4, CardType.Spell, Rarity.Basic,
+                    HeroClass.Mage, malformed));
+            }
+        }
+
+        [Fact]
+        public void IsWellFormedText_Accepts_Pairs_And_Rejects_Lone_Surrogates()
+        {
+            Assert.True(CardLimits.IsWellFormedText(string.Empty));
+            Assert.True(CardLimits.IsWellFormedText("河狸"));
+            Assert.True(CardLimits.IsWellFormedText("🐊🔥"));
+            Assert.True(CardLimits.IsWellFormedText("a🐊b"));
+
+            Assert.False(CardLimits.IsWellFormedText("\ud83d"));
+            Assert.False(CardLimits.IsWellFormedText("🐊\ud83d"));
+            Assert.False(CardLimits.IsWellFormedText(null!));
+        }
+
+        [Fact]
         public void Undefined_Enum_Values_Are_Rejected()
         {
             Assert.Throws<ArgumentOutOfRangeException>(() => new CardDefinition(

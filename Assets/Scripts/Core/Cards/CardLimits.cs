@@ -40,6 +40,48 @@ namespace MyCard.Core.Cards
         // 传入的文本中包含的卡牌项最大值
         public const int MaxCardEntriesPerText = 2000;
 
+        /// <summary>
+        /// Whether <paramref name="value"/> is well-formed UTF-16, i.e. every surrogate in
+        /// it is part of a high–low pair (Requirement 1.1).
+        /// </summary>
+        /// <remarks>
+        /// An unpaired surrogate has no UTF-8 encoding at all, so a card carrying one could
+        /// not survive a write/read cycle through the card data file: the serializer must
+        /// escape it to keep the text encodable, and a JSON reader substitutes U+FFFD for
+        /// the escape. Rejecting it here — rather than letting it through and losing it
+        /// later — is what keeps the round trip exact (Requirement 1.9); every string field
+        /// of the format is checked, since any of them would be corrupted the same way.
+        /// </remarks>
+        public static bool IsWellFormedText(string value)
+        {
+            if (value == null)
+            {
+                return false;
+            }
+
+            for (int i = 0; i < value.Length; i++)
+            {
+                char c = value[i];
+                if (!char.IsSurrogate(c))
+                {
+                    continue;
+                }
+
+                // A high surrogate must be followed by a low one, and a low surrogate must
+                // never appear on its own; consuming the pair keeps the scan linear.
+                if (!char.IsHighSurrogate(c)
+                    || i + 1 >= value.Length
+                    || !char.IsLowSurrogate(value[i + 1]))
+                {
+                    return false;
+                }
+
+                i++;
+            }
+
+            return true;
+        }
+
         public static bool IsCardIdLengthValid(string cardId)
         {
             return cardId != null

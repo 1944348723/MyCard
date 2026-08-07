@@ -365,6 +365,15 @@ namespace MyCard.Core.Cards
                 return false;
             }
 
+            // Requirement 1.1: the value must be well-formed UTF-16. Reported rather than
+            // left to the CardDefinition constructor, which would throw out of the parse and
+            // lose the rest of the report (Requirement 1.5).
+            if (!CardLimits.IsWellFormedText(raw))
+            {
+                errors.Add(ParseError.ForField(lineNumber, cardId, field, ParseErrorKind.Malformed));
+                return false;
+            }
+
             value = raw;
             return true;
         }
