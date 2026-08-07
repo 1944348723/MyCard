@@ -17,7 +17,7 @@ namespace MyCard.Core.Cards
     /// </remarks>
     public readonly struct ParseOutcome
     {
-        private static readonly ParseError[] NoErrors = [];
+        private static readonly ParseError[] NoErrors = Array.Empty<ParseError>();
 
         private ParseOutcome(bool success, CardPool? pool, IReadOnlyList<ParseError> errors)
         {
@@ -49,7 +49,10 @@ namespace MyCard.Core.Cards
 
         public static ParseOutcome Rejected(IReadOnlyList<ParseError> errors)
         {
-            ArgumentNullException.ThrowIfNull(errors);
+            if (errors == null)
+            {
+                throw new ArgumentNullException(nameof(errors));
+            }
 
             if (errors.Count == 0)
             {

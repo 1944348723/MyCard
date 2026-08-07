@@ -43,7 +43,7 @@
     - 按 `cardId` 升序、固定键顺序输出；仅输出适用字段；数字无前导零、字符串最小转义
     - _Requirements: 1.8_
 
-  - [ ] 2.4 实现 CardPoolStore 加载状态机
+  - [x] 2.4 实现 CardPoolStore 加载状态机
     - `Reload` 成功时替换集合；失败时保持上一次成功加载结果；从未成功加载时输出空集合且状态为未加载
     - _Requirements: 1.5, 1.11_
 
