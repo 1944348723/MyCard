@@ -57,7 +57,7 @@
     - **Validates: Requirements 1.1, 1.2, 1.3, 1.5, 1.6, 1.7, 1.11, 1.12**
     - 实现 `CardTextGen` 破坏算子并记录注入位置，断言错误集合恰好相等
 
-  - [ ] 2.7 实现效果脚本注册表
+  - [x] 2.7 实现效果脚本注册表
     - 在 `Core/Effects` 实现 `IEffectScriptRegistry` 与启动期注册流程，供 Card_Parser 校验引用
     - _Requirements: 1.7_
 
