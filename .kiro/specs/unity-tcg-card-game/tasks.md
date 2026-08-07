@@ -61,12 +61,12 @@
     - 在 `Core/Effects` 实现 `IEffectScriptRegistry` 与启动期注册流程，供 Card_Parser 校验引用
     - _Requirements: 1.7_
 
-  - [ ] 2.8 编写卡池数据文件与构建期规模校验
+  - [x] 2.8 编写卡池数据文件与构建期规模校验
     - 编写 `Assets/StreamingAssets/CardData/cards.jsonl`：≥120 张，中立 ≥40 张，4 个职业各 ≥20 张
     - 添加构建期校验脚本对真实卡池执行规模断言
     - _Requirements: 1.10_
 
-  - [ ] 2.9* 编写卡池规模示例测试
+  - [x] 2.9* 编写卡池规模示例测试
     - 对真实 `cards.jsonl` 断言解析无错误、总数与各职业分布满足下限
     - _Requirements: 1.10_
 

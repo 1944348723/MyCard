@@ -52,7 +52,6 @@ namespace MyCard.Core.Effects
             _orderedRefs = orderedRefs;
         }
 
-        /// <summary>How many distinct references this registry knows.</summary>
         public int Count => _orderedRefs.Length;
 
         /// <summary>

@@ -1,0 +1,135 @@
+# MyCard 卡池数据（JSON Lines）。每行一张卡牌，空行与 # 开头的行被忽略但仍占行号。
+# 规模下限：总数 >= 120，Neutral >= 40，Warrior/Mage/Hunter/Priest 各 >= 20。
+{"cardId":"hunter_animal_companion","name":"动物伙伴","text":"随机召唤一个野兽伙伴。","manaCost":3,"type":"Spell","rarity":"Common","class":"Hunter","effectScriptRef":"spell.hunter.animal_companion"}
+{"cardId":"hunter_arcane_shot","name":"奥术射击","text":"造成 2 点伤害。","manaCost":1,"type":"Spell","rarity":"Basic","class":"Hunter","effectScriptRef":"spell.hunter.arcane_shot"}
+{"cardId":"hunter_beastmaster","name":"野兽驯师","text":"","manaCost":4,"type":"Minion","rarity":"Common","class":"Hunter","effectScriptRef":"","baseAttack":3,"baseHealth":5}
+{"cardId":"hunter_bloodfen_raptor","name":"血沼迅猛龙","text":"","manaCost":2,"type":"Minion","rarity":"Basic","class":"Hunter","effectScriptRef":"","baseAttack":3,"baseHealth":2}
+{"cardId":"hunter_cave_hydra","name":"洞穴多头蛇","text":"","manaCost":3,"type":"Minion","rarity":"Rare","class":"Hunter","effectScriptRef":"","baseAttack":2,"baseHealth":4}
+{"cardId":"hunter_dire_wolf_alpha","name":"恐狼前锋","text":"","manaCost":2,"type":"Minion","rarity":"Common","class":"Hunter","effectScriptRef":"","baseAttack":2,"baseHealth":2}
+{"cardId":"hunter_eaglehorn_bow","name":"鹰角弓","text":"","manaCost":3,"type":"Weapon","rarity":"Rare","class":"Hunter","effectScriptRef":"","baseAttack":3,"durability":2}
+{"cardId":"hunter_explosive_trap","name":"爆炸陷阱","text":"对所有敌方角色造成 2 点伤害。","manaCost":2,"type":"Spell","rarity":"Common","class":"Hunter","effectScriptRef":"spell.hunter.explosive_trap"}
+{"cardId":"hunter_glaivezooka","name":"标枪炮","text":"","manaCost":2,"type":"Weapon","rarity":"Common","class":"Hunter","effectScriptRef":"","baseAttack":2,"durability":2}
+{"cardId":"hunter_hero_power_steady_shot","name":"稳固射击","text":"对敌方英雄造成 2 点伤害。","manaCost":2,"type":"HeroPower","rarity":"Basic","class":"Hunter","effectScriptRef":"hero_power.hunter.steady_shot"}
+{"cardId":"hunter_houndmaster","name":"训犬师","text":"","manaCost":4,"type":"Minion","rarity":"Basic","class":"Hunter","effectScriptRef":"","baseAttack":4,"baseHealth":3}
+{"cardId":"hunter_hunters_mark","name":"猎人印记","text":"使一个随从的生命值变为 1。","manaCost":1,"type":"Spell","rarity":"Basic","class":"Hunter","effectScriptRef":"spell.hunter.hunters_mark"}
+{"cardId":"hunter_ironfur_grizzly","name":"铁鬃灰熊","text":"","manaCost":3,"type":"Minion","rarity":"Basic","class":"Hunter","effectScriptRef":"","baseAttack":3,"baseHealth":3}
+{"cardId":"hunter_kill_command","name":"杀戮命令","text":"造成 3 点伤害。","manaCost":3,"type":"Spell","rarity":"Basic","class":"Hunter","effectScriptRef":"spell.hunter.kill_command"}
+{"cardId":"hunter_king_krush","name":"克鲁什","text":"冲锋。","manaCost":9,"type":"Minion","rarity":"Legendary","class":"Hunter","effectScriptRef":"","baseAttack":8,"baseHealth":8}
+{"cardId":"hunter_multi_shot","name":"多重射击","text":"对两个随机敌方随从造成 3 点伤害。","manaCost":4,"type":"Spell","rarity":"Basic","class":"Hunter","effectScriptRef":"spell.hunter.multi_shot"}
+{"cardId":"hunter_savannah_highmane","name":"草原鬃兽","text":"","manaCost":6,"type":"Minion","rarity":"Rare","class":"Hunter","effectScriptRef":"","baseAttack":6,"baseHealth":5}
+{"cardId":"hunter_scavenging_hyena","name":"拾荒土狼","text":"","manaCost":2,"type":"Minion","rarity":"Common","class":"Hunter","effectScriptRef":"","baseAttack":2,"baseHealth":2}
+{"cardId":"hunter_starving_buzzard","name":"饥饿的秃鹫","text":"","manaCost":5,"type":"Minion","rarity":"Common","class":"Hunter","effectScriptRef":"","baseAttack":3,"baseHealth":2}
+{"cardId":"hunter_timber_wolf","name":"森林狼","text":"","manaCost":1,"type":"Minion","rarity":"Basic","class":"Hunter","effectScriptRef":"","baseAttack":1,"baseHealth":1}
+{"cardId":"hunter_tracking","name":"追踪术","text":"抽一张牌。","manaCost":1,"type":"Spell","rarity":"Basic","class":"Hunter","effectScriptRef":"spell.hunter.tracking"}
+{"cardId":"hunter_unleash_the_hounds","name":"放出猎犬","text":"召唤两个 1/1 的猎犬。","manaCost":3,"type":"Spell","rarity":"Common","class":"Hunter","effectScriptRef":"spell.hunter.unleash_the_hounds"}
+{"cardId":"mage_apprentice_conjurer","name":"见习召唤师","text":"","manaCost":2,"type":"Minion","rarity":"Common","class":"Mage","effectScriptRef":"","baseAttack":2,"baseHealth":3}
+{"cardId":"mage_arcane_explosion","name":"奥术爆炸","text":"对所有敌方随从造成 1 点伤害。","manaCost":2,"type":"Spell","rarity":"Basic","class":"Mage","effectScriptRef":"spell.mage.arcane_explosion"}
+{"cardId":"mage_arcane_familiar","name":"奥术侍从","text":"","manaCost":1,"type":"Minion","rarity":"Common","class":"Mage","effectScriptRef":"","baseAttack":1,"baseHealth":2}
+{"cardId":"mage_arcane_intellect","name":"奥术智慧","text":"抽两张牌。","manaCost":3,"type":"Spell","rarity":"Basic","class":"Mage","effectScriptRef":"spell.mage.arcane_intellect"}
+{"cardId":"mage_arcane_missiles","name":"奥术飞弹","text":"造成 3 点伤害，随机分配到敌方角色。","manaCost":1,"type":"Spell","rarity":"Basic","class":"Mage","effectScriptRef":"spell.mage.arcane_missiles"}
+{"cardId":"mage_archmage_antonidas","name":"大法师安东尼达斯","text":"","manaCost":7,"type":"Minion","rarity":"Legendary","class":"Mage","effectScriptRef":"","baseAttack":5,"baseHealth":7}
+{"cardId":"mage_cinder_elemental","name":"火星元素","text":"","manaCost":3,"type":"Minion","rarity":"Common","class":"Mage","effectScriptRef":"","baseAttack":3,"baseHealth":2}
+{"cardId":"mage_conjured_scepter","name":"幻化短杖","text":"","manaCost":3,"type":"Weapon","rarity":"Common","class":"Mage","effectScriptRef":"","baseAttack":2,"durability":3}
+{"cardId":"mage_ether_weaver","name":"以太编织者","text":"","manaCost":4,"type":"Minion","rarity":"Rare","class":"Mage","effectScriptRef":"","baseAttack":3,"baseHealth":5}
+{"cardId":"mage_fireball","name":"火球术","text":"造成 6 点伤害。","manaCost":4,"type":"Spell","rarity":"Basic","class":"Mage","effectScriptRef":"spell.damage.single.6"}
+{"cardId":"mage_flamestrike","name":"烈焰风暴","text":"对所有敌方随从造成 4 点伤害。","manaCost":7,"type":"Spell","rarity":"Basic","class":"Mage","effectScriptRef":"spell.mage.flamestrike"}
+{"cardId":"mage_frost_elemental","name":"冰霜元素","text":"","manaCost":6,"type":"Minion","rarity":"Common","class":"Mage","effectScriptRef":"","baseAttack":5,"baseHealth":5}
+{"cardId":"mage_frost_nova","name":"冰霜新星","text":"冻结所有敌方随从。","manaCost":3,"type":"Spell","rarity":"Basic","class":"Mage","effectScriptRef":"spell.mage.frost_nova"}
+{"cardId":"mage_frostbolt","name":"寒冰箭","text":"造成 3 点伤害并冻结目标。","manaCost":2,"type":"Spell","rarity":"Basic","class":"Mage","effectScriptRef":"spell.mage.frostbolt"}
+{"cardId":"mage_hero_power_fireblast","name":"火焰冲击","text":"造成 1 点伤害。","manaCost":2,"type":"HeroPower","rarity":"Basic","class":"Mage","effectScriptRef":"hero_power.mage.fireblast"}
+{"cardId":"mage_ley_line_scholar","name":"地脉学者","text":"","manaCost":3,"type":"Minion","rarity":"Common","class":"Mage","effectScriptRef":"","baseAttack":2,"baseHealth":4}
+{"cardId":"mage_mana_wyrm","name":"法力浮龙","text":"","manaCost":1,"type":"Minion","rarity":"Rare","class":"Mage","effectScriptRef":"","baseAttack":1,"baseHealth":3}
+{"cardId":"mage_mirror_image","name":"镜像","text":"召唤两个 0/2 的镜像，具有嘲讽。","manaCost":1,"type":"Spell","rarity":"Common","class":"Mage","effectScriptRef":"spell.mage.mirror_image"}
+{"cardId":"mage_polymorph","name":"变形术","text":"将一个随从变形为 1/1 的绵羊。","manaCost":4,"type":"Spell","rarity":"Basic","class":"Mage","effectScriptRef":"spell.mage.polymorph"}
+{"cardId":"mage_pyromancer","name":"炽炎法师","text":"","manaCost":2,"type":"Minion","rarity":"Rare","class":"Mage","effectScriptRef":"","baseAttack":3,"baseHealth":2}
+{"cardId":"mage_rune_sentinel","name":"符文哨兵","text":"","manaCost":5,"type":"Minion","rarity":"Common","class":"Mage","effectScriptRef":"","baseAttack":4,"baseHealth":6}
+{"cardId":"mage_spellbook_keeper","name":"法典守护者","text":"","manaCost":4,"type":"Minion","rarity":"Common","class":"Mage","effectScriptRef":"","baseAttack":4,"baseHealth":4}
+{"cardId":"mage_water_elemental","name":"水元素","text":"","manaCost":4,"type":"Minion","rarity":"Basic","class":"Mage","effectScriptRef":"","baseAttack":3,"baseHealth":6}
+{"cardId":"neutral_alley_thug","name":"巷战恶徒","text":"","manaCost":2,"type":"Minion","rarity":"Common","class":"Neutral","effectScriptRef":"","baseAttack":3,"baseHealth":1}
+{"cardId":"neutral_arcane_scholar","name":"秘法学者","text":"","manaCost":4,"type":"Minion","rarity":"Rare","class":"Neutral","effectScriptRef":"","baseAttack":3,"baseHealth":5}
+{"cardId":"neutral_armored_bear","name":"披甲巨熊","text":"","manaCost":6,"type":"Minion","rarity":"Common","class":"Neutral","effectScriptRef":"","baseAttack":5,"baseHealth":7}
+{"cardId":"neutral_battered_hatchet","name":"破损手斧","text":"","manaCost":2,"type":"Weapon","rarity":"Common","class":"Neutral","effectScriptRef":"","baseAttack":2,"durability":2}
+{"cardId":"neutral_bog_lurker","name":"沼泽潜伏者","text":"","manaCost":5,"type":"Minion","rarity":"Common","class":"Neutral","effectScriptRef":"","baseAttack":4,"baseHealth":6}
+{"cardId":"neutral_bronze_sentinel","name":"青铜哨兵","text":"","manaCost":3,"type":"Minion","rarity":"Basic","class":"Neutral","effectScriptRef":"","baseAttack":2,"baseHealth":5}
+{"cardId":"neutral_cavern_bat","name":"洞穴蝙蝠","text":"","manaCost":1,"type":"Minion","rarity":"Basic","class":"Neutral","effectScriptRef":"","baseAttack":1,"baseHealth":2}
+{"cardId":"neutral_cliff_goat","name":"峭壁山羊","text":"","manaCost":2,"type":"Minion","rarity":"Basic","class":"Neutral","effectScriptRef":"","baseAttack":2,"baseHealth":2}
+{"cardId":"neutral_clockwork_drone","name":"机械侦察机","text":"","manaCost":2,"type":"Minion","rarity":"Common","class":"Neutral","effectScriptRef":"","baseAttack":2,"baseHealth":3}
+{"cardId":"neutral_coastal_raider","name":"沿岸掠夺者","text":"","manaCost":4,"type":"Minion","rarity":"Basic","class":"Neutral","effectScriptRef":"","baseAttack":4,"baseHealth":4}
+{"cardId":"neutral_desert_nomad","name":"沙漠游民","text":"","manaCost":3,"type":"Minion","rarity":"Basic","class":"Neutral","effectScriptRef":"","baseAttack":3,"baseHealth":3}
+{"cardId":"neutral_dockside_brawler","name":"码头斗士","text":"","manaCost":3,"type":"Minion","rarity":"Common","class":"Neutral","effectScriptRef":"","baseAttack":4,"baseHealth":2}
+{"cardId":"neutral_dune_crawler","name":"沙丘爬行者","text":"","manaCost":1,"type":"Minion","rarity":"Basic","class":"Neutral","effectScriptRef":"","baseAttack":2,"baseHealth":1}
+{"cardId":"neutral_ember_imp","name":"灰烬小鬼","text":"","manaCost":2,"type":"Minion","rarity":"Common","class":"Neutral","effectScriptRef":"","baseAttack":3,"baseHealth":2}
+{"cardId":"neutral_fen_creeper","name":"沼泽爬行者","text":"","manaCost":5,"type":"Minion","rarity":"Common","class":"Neutral","effectScriptRef":"","baseAttack":3,"baseHealth":6}
+{"cardId":"neutral_forest_stag","name":"森林雄鹿","text":"","manaCost":4,"type":"Minion","rarity":"Common","class":"Neutral","effectScriptRef":"","baseAttack":5,"baseHealth":4}
+{"cardId":"neutral_frost_wolf","name":"霜狼","text":"","manaCost":2,"type":"Minion","rarity":"Basic","class":"Neutral","effectScriptRef":"","baseAttack":2,"baseHealth":2}
+{"cardId":"neutral_granite_golem","name":"花岗岩巨人","text":"","manaCost":7,"type":"Minion","rarity":"Rare","class":"Neutral","effectScriptRef":"","baseAttack":7,"baseHealth":8}
+{"cardId":"neutral_grove_tender","name":"树林看护者","text":"","manaCost":3,"type":"Minion","rarity":"Basic","class":"Neutral","effectScriptRef":"","baseAttack":2,"baseHealth":4}
+{"cardId":"neutral_harbor_merchant","name":"港口商人","text":"","manaCost":2,"type":"Minion","rarity":"Common","class":"Neutral","effectScriptRef":"","baseAttack":1,"baseHealth":4}
+{"cardId":"neutral_hill_ogre","name":"山丘食人魔","text":"","manaCost":6,"type":"Minion","rarity":"Basic","class":"Neutral","effectScriptRef":"","baseAttack":6,"baseHealth":6}
+{"cardId":"neutral_iron_beetle","name":"铁甲甲虫","text":"","manaCost":2,"type":"Minion","rarity":"Basic","class":"Neutral","effectScriptRef":"","baseAttack":1,"baseHealth":3}
+{"cardId":"neutral_jungle_panther","name":"丛林黑豹","text":"","manaCost":3,"type":"Minion","rarity":"Common","class":"Neutral","effectScriptRef":"","baseAttack":4,"baseHealth":2}
+{"cardId":"neutral_lantern_keeper","name":"提灯守夜人","text":"","manaCost":4,"type":"Minion","rarity":"Common","class":"Neutral","effectScriptRef":"","baseAttack":3,"baseHealth":6}
+{"cardId":"neutral_marsh_toad","name":"泥沼蟾蜍","text":"","manaCost":1,"type":"Minion","rarity":"Basic","class":"Neutral","effectScriptRef":"","baseAttack":1,"baseHealth":2}
+{"cardId":"neutral_mountain_yeti","name":"山岭雪人","text":"","manaCost":4,"type":"Minion","rarity":"Basic","class":"Neutral","effectScriptRef":"","baseAttack":4,"baseHealth":5}
+{"cardId":"neutral_nightshade_spider","name":"夜影蜘蛛","text":"","manaCost":3,"type":"Minion","rarity":"Rare","class":"Neutral","effectScriptRef":"","baseAttack":3,"baseHealth":4}
+{"cardId":"neutral_oasis_healer","name":"绿洲医者","text":"","manaCost":3,"type":"Minion","rarity":"Common","class":"Neutral","effectScriptRef":"","baseAttack":2,"baseHealth":4}
+{"cardId":"neutral_plains_lion","name":"平原雄狮","text":"","manaCost":5,"type":"Minion","rarity":"Basic","class":"Neutral","effectScriptRef":"","baseAttack":5,"baseHealth":5}
+{"cardId":"neutral_quarry_worker","name":"采石工","text":"","manaCost":3,"type":"Minion","rarity":"Basic","class":"Neutral","effectScriptRef":"","baseAttack":3,"baseHealth":2}
+{"cardId":"neutral_river_croc","name":"河狸","text":"","manaCost":2,"type":"Minion","rarity":"Basic","class":"Neutral","effectScriptRef":"","baseAttack":2,"baseHealth":3}
+{"cardId":"neutral_rock_elemental","name":"岩石元素","text":"","manaCost":6,"type":"Minion","rarity":"Rare","class":"Neutral","effectScriptRef":"","baseAttack":4,"baseHealth":9}
+{"cardId":"neutral_ruin_scavenger","name":"废墟拾荒者","text":"","manaCost":2,"type":"Minion","rarity":"Basic","class":"Neutral","effectScriptRef":"","baseAttack":2,"baseHealth":2}
+{"cardId":"neutral_sand_serpent","name":"流沙巨蟒","text":"","manaCost":5,"type":"Minion","rarity":"Common","class":"Neutral","effectScriptRef":"","baseAttack":6,"baseHealth":3}
+{"cardId":"neutral_shieldbearer","name":"持盾卫士","text":"","manaCost":1,"type":"Minion","rarity":"Basic","class":"Neutral","effectScriptRef":"","baseAttack":0,"baseHealth":4}
+{"cardId":"neutral_silver_hand_recruit","name":"银色新兵","text":"","manaCost":1,"type":"Minion","rarity":"Basic","class":"Neutral","effectScriptRef":"","baseAttack":1,"baseHealth":1}
+{"cardId":"neutral_stone_tusk_boar","name":"石牙野猪","text":"","manaCost":1,"type":"Minion","rarity":"Basic","class":"Neutral","effectScriptRef":"","baseAttack":1,"baseHealth":1}
+{"cardId":"neutral_storm_crow","name":"风暴乌鸦","text":"","manaCost":3,"type":"Minion","rarity":"Basic","class":"Neutral","effectScriptRef":"","baseAttack":2,"baseHealth":4}
+{"cardId":"neutral_swamp_ooze","name":"沼泽软泥怪","text":"","manaCost":2,"type":"Minion","rarity":"Basic","class":"Neutral","effectScriptRef":"","baseAttack":3,"baseHealth":2}
+{"cardId":"neutral_temple_guardian","name":"神殿守卫","text":"","manaCost":7,"type":"Minion","rarity":"Epic","class":"Neutral","effectScriptRef":"","baseAttack":6,"baseHealth":9}
+{"cardId":"neutral_thicket_wolf","name":"密林狼","text":"","manaCost":3,"type":"Minion","rarity":"Common","class":"Neutral","effectScriptRef":"","baseAttack":3,"baseHealth":3}
+{"cardId":"neutral_traveler_staff","name":"旅者法杖","text":"","manaCost":3,"type":"Weapon","rarity":"Common","class":"Neutral","effectScriptRef":"","baseAttack":2,"durability":3}
+{"cardId":"neutral_tundra_rhino","name":"苔原犀牛","text":"","manaCost":5,"type":"Minion","rarity":"Rare","class":"Neutral","effectScriptRef":"","baseAttack":2,"baseHealth":5}
+{"cardId":"neutral_vault_golem","name":"宝库石像","text":"","manaCost":8,"type":"Minion","rarity":"Epic","class":"Neutral","effectScriptRef":"","baseAttack":8,"baseHealth":8}
+{"cardId":"priest_acolyte_of_pain","name":"苦痛侍僧","text":"","manaCost":3,"type":"Minion","rarity":"Common","class":"Priest","effectScriptRef":"","baseAttack":1,"baseHealth":3}
+{"cardId":"priest_auchenai_soulpriest","name":"奥金尼灵魂祭司","text":"","manaCost":4,"type":"Minion","rarity":"Rare","class":"Priest","effectScriptRef":"","baseAttack":3,"baseHealth":5}
+{"cardId":"priest_cabal_shadow_priest","name":"秘密教徒暗影祭司","text":"","manaCost":6,"type":"Minion","rarity":"Epic","class":"Priest","effectScriptRef":"","baseAttack":4,"baseHealth":5}
+{"cardId":"priest_cathedral_gargoyle","name":"教堂石像鬼","text":"","manaCost":4,"type":"Minion","rarity":"Common","class":"Priest","effectScriptRef":"","baseAttack":3,"baseHealth":4}
+{"cardId":"priest_circle_of_healing","name":"治疗之环","text":"为所有随从恢复 4 点生命值。","manaCost":0,"type":"Spell","rarity":"Common","class":"Priest","effectScriptRef":"spell.priest.circle_of_healing"}
+{"cardId":"priest_divine_spirit","name":"神圣之灵","text":"使一个随从的生命值翻倍。","manaCost":2,"type":"Spell","rarity":"Common","class":"Priest","effectScriptRef":"spell.priest.divine_spirit"}
+{"cardId":"priest_hero_power_lesser_heal","name":"次级治疗术","text":"恢复 2 点生命值。","manaCost":2,"type":"HeroPower","rarity":"Basic","class":"Priest","effectScriptRef":"hero_power.priest.lesser_heal"}
+{"cardId":"priest_holy_nova","name":"神圣新星","text":"对所有敌人造成 2 点伤害，为所有友方角色恢复 2 点生命值。","manaCost":5,"type":"Spell","rarity":"Basic","class":"Priest","effectScriptRef":"spell.priest.holy_nova"}
+{"cardId":"priest_holy_smite","name":"神圣惩击","text":"造成 2 点伤害。","manaCost":1,"type":"Spell","rarity":"Basic","class":"Priest","effectScriptRef":"spell.priest.holy_smite"}
+{"cardId":"priest_light_forged_mace","name":"圣光锻造之锤","text":"","manaCost":4,"type":"Weapon","rarity":"Rare","class":"Priest","effectScriptRef":"","baseAttack":3,"durability":2}
+{"cardId":"priest_lightwell","name":"光明之泉","text":"","manaCost":2,"type":"Minion","rarity":"Rare","class":"Priest","effectScriptRef":"","baseAttack":0,"baseHealth":5}
+{"cardId":"priest_mass_dispel","name":"群体驱散","text":"沉默所有敌方随从，抽一张牌。","manaCost":4,"type":"Spell","rarity":"Rare","class":"Priest","effectScriptRef":"spell.priest.mass_dispel"}
+{"cardId":"priest_mind_blast","name":"心灵震爆","text":"对敌方英雄造成 5 点伤害。","manaCost":2,"type":"Spell","rarity":"Basic","class":"Priest","effectScriptRef":"spell.priest.mind_blast"}
+{"cardId":"priest_northshire_cleric","name":"北郡牧师","text":"","manaCost":1,"type":"Minion","rarity":"Basic","class":"Priest","effectScriptRef":"","baseAttack":1,"baseHealth":3}
+{"cardId":"priest_power_word_shield","name":"真言术：盾","text":"使一个随从获得 +2 生命值，抽一张牌。","manaCost":1,"type":"Spell","rarity":"Basic","class":"Priest","effectScriptRef":"spell.priest.power_word_shield"}
+{"cardId":"priest_prophet_velen","name":"先知维伦","text":"","manaCost":7,"type":"Minion","rarity":"Legendary","class":"Priest","effectScriptRef":"","baseAttack":7,"baseHealth":7}
+{"cardId":"priest_radiant_elemental","name":"光耀元素","text":"","manaCost":2,"type":"Minion","rarity":"Common","class":"Priest","effectScriptRef":"","baseAttack":2,"baseHealth":3}
+{"cardId":"priest_shadow_ascendant","name":"暗影升腾者","text":"","manaCost":2,"type":"Minion","rarity":"Common","class":"Priest","effectScriptRef":"","baseAttack":2,"baseHealth":2}
+{"cardId":"priest_shadow_word_death","name":"暗言术：灭","text":"消灭一个攻击力大于或等于 5 的随从。","manaCost":3,"type":"Spell","rarity":"Common","class":"Priest","effectScriptRef":"spell.priest.shadow_word_death"}
+{"cardId":"priest_shadow_word_pain","name":"暗言术：痛","text":"消灭一个攻击力小于或等于 3 的随从。","manaCost":2,"type":"Spell","rarity":"Basic","class":"Priest","effectScriptRef":"spell.priest.shadow_word_pain"}
+{"cardId":"priest_temple_enforcer","name":"神殿卫士","text":"","manaCost":6,"type":"Minion","rarity":"Common","class":"Priest","effectScriptRef":"","baseAttack":6,"baseHealth":6}
+{"cardId":"priest_vigilant_confessor","name":"警醒的告解者","text":"","manaCost":5,"type":"Minion","rarity":"Common","class":"Priest","effectScriptRef":"","baseAttack":4,"baseHealth":6}
+{"cardId":"warrior_arcanite_reaper","name":"奥金斧","text":"","manaCost":5,"type":"Weapon","rarity":"Basic","class":"Warrior","effectScriptRef":"","baseAttack":5,"durability":2}
+{"cardId":"warrior_axe_thrower","name":"投斧手","text":"","manaCost":2,"type":"Minion","rarity":"Common","class":"Warrior","effectScriptRef":"","baseAttack":3,"baseHealth":2}
+{"cardId":"warrior_bloodhoof_veteran","name":"血蹄老兵","text":"","manaCost":4,"type":"Minion","rarity":"Common","class":"Warrior","effectScriptRef":"","baseAttack":4,"baseHealth":4}
+{"cardId":"warrior_brawl_arena","name":"混战","text":"消灭所有随从，随机保留一个。","manaCost":5,"type":"Spell","rarity":"Epic","class":"Warrior","effectScriptRef":"spell.warrior.brawl"}
+{"cardId":"warrior_charge_order","name":"冲锋号令","text":"使一个友方随从获得 +2 攻击力和冲锋。","manaCost":3,"type":"Spell","rarity":"Common","class":"Warrior","effectScriptRef":"spell.warrior.charge"}
+{"cardId":"warrior_cleave","name":"顺劈斩","text":"对两个随机敌方随从造成 2 点伤害。","manaCost":2,"type":"Spell","rarity":"Common","class":"Warrior","effectScriptRef":"spell.warrior.cleave"}
+{"cardId":"warrior_execute","name":"斩杀","text":"消灭一个受伤的敌方随从。","manaCost":1,"type":"Spell","rarity":"Basic","class":"Warrior","effectScriptRef":"spell.warrior.execute"}
+{"cardId":"warrior_fiery_war_axe","name":"炽炎战斧","text":"","manaCost":3,"type":"Weapon","rarity":"Basic","class":"Warrior","effectScriptRef":"","baseAttack":3,"durability":2}
+{"cardId":"warrior_frothing_berserker","name":"狂暴的狂战士","text":"","manaCost":3,"type":"Minion","rarity":"Rare","class":"Warrior","effectScriptRef":"","baseAttack":2,"baseHealth":4}
+{"cardId":"warrior_grommash_the_bold","name":"无畏的格罗玛什","text":"","manaCost":8,"type":"Minion","rarity":"Legendary","class":"Warrior","effectScriptRef":"","baseAttack":4,"baseHealth":9}
+{"cardId":"warrior_hero_power_armor_up","name":"装甲提升","text":"获得 2 点护甲值。","manaCost":2,"type":"HeroPower","rarity":"Basic","class":"Warrior","effectScriptRef":"hero_power.warrior.armor_up"}
+{"cardId":"warrior_heroic_strike","name":"英勇打击","text":"本回合中，你的英雄获得 +4 攻击力。","manaCost":2,"type":"Spell","rarity":"Basic","class":"Warrior","effectScriptRef":"spell.warrior.heroic_strike"}
+{"cardId":"warrior_ironfist_captain","name":"铁拳队长","text":"","manaCost":5,"type":"Minion","rarity":"Common","class":"Warrior","effectScriptRef":"","baseAttack":4,"baseHealth":6}
+{"cardId":"warrior_kor_kron_elite","name":"库卡隆精英卫士","text":"冲锋。","manaCost":4,"type":"Minion","rarity":"Basic","class":"Warrior","effectScriptRef":"","baseAttack":4,"baseHealth":3}
+{"cardId":"warrior_rampage","name":"暴怒","text":"使一个受伤的随从获得 +3/+3。","manaCost":2,"type":"Spell","rarity":"Common","class":"Warrior","effectScriptRef":"spell.warrior.rampage"}
+{"cardId":"warrior_shield_block","name":"盾牌格挡","text":"获得 5 点护甲值，抽一张牌。","manaCost":3,"type":"Spell","rarity":"Basic","class":"Warrior","effectScriptRef":"spell.warrior.shield_block"}
+{"cardId":"warrior_shield_maiden","name":"持盾少女","text":"","manaCost":6,"type":"Minion","rarity":"Rare","class":"Warrior","effectScriptRef":"","baseAttack":5,"baseHealth":5}
+{"cardId":"warrior_siege_engineer","name":"攻城工兵","text":"","manaCost":3,"type":"Minion","rarity":"Common","class":"Warrior","effectScriptRef":"","baseAttack":3,"baseHealth":3}
+{"cardId":"warrior_stonehide_grunt","name":"石皮兽人","text":"","manaCost":2,"type":"Minion","rarity":"Basic","class":"Warrior","effectScriptRef":"","baseAttack":2,"baseHealth":3}
+{"cardId":"warrior_war_banner_bearer","name":"战旗手","text":"","manaCost":3,"type":"Minion","rarity":"Common","class":"Warrior","effectScriptRef":"","baseAttack":2,"baseHealth":5}
+{"cardId":"warrior_warsong_commander","name":"战歌指挥官","text":"","manaCost":3,"type":"Minion","rarity":"Rare","class":"Warrior","effectScriptRef":"","baseAttack":2,"baseHealth":3}
+{"cardId":"warrior_whirlwind","name":"旋风斩","text":"对所有随从造成 1 点伤害。","manaCost":1,"type":"Spell","rarity":"Basic","class":"Warrior","effectScriptRef":"spell.warrior.whirlwind"}

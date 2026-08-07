@@ -18,8 +18,12 @@
     a glob with no matches is not an error.
   -->
   <ItemGroup>
-    <Compile Include="../../Assets/Scripts/Core/**/*.cs" LinkBase="Shared/Core" />
-    <Compile Include="../../Assets/Scripts/Protocol/**/*.cs" LinkBase="Shared/Protocol" />
+    <!-- Editor/ subtrees are Unity editor-only assemblies referencing UnityEditor,
+         which does not exist in a net8.0 build; they are excluded here. -->
+    <Compile Include="../../Assets/Scripts/Core/**/*.cs" LinkBase="Shared/Core"
+             Exclude="../../Assets/Scripts/Core/**/Editor/**/*.cs" />
+    <Compile Include="../../Assets/Scripts/Protocol/**/*.cs" LinkBase="Shared/Protocol"
+             Exclude="../../Assets/Scripts/Protocol/**/Editor/**/*.cs" />
   </ItemGroup>
   <ItemGroup>
     <PackageReference Include="Newtonsoft.Json" Version="13.0.3" />

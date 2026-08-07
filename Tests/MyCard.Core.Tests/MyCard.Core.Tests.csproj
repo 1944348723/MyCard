@@ -12,10 +12,15 @@
   <!--
     Compiles the SAME sources Unity compiles into MyCard.Core and MyCard.AI.
     Globs currently match zero files; that is not an error.
+
+    Editor/ subtrees are excluded: they are Unity editor-only assemblies (build-time
+    validation and the like) that reference UnityEditor, which does not exist here.
   -->
   <ItemGroup>
-    <Compile Include="../../Assets/Scripts/Core/**/*.cs" LinkBase="Shared/Core" />
-    <Compile Include="../../Assets/Scripts/AI/**/*.cs" LinkBase="Shared/AI" />
+    <Compile Include="../../Assets/Scripts/Core/**/*.cs" LinkBase="Shared/Core"
+             Exclude="../../Assets/Scripts/Core/**/Editor/**/*.cs" />
+    <Compile Include="../../Assets/Scripts/AI/**/*.cs" LinkBase="Shared/AI"
+             Exclude="../../Assets/Scripts/AI/**/Editor/**/*.cs" />
   </ItemGroup>
 
   <ItemGroup>
