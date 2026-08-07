@@ -83,7 +83,7 @@ namespace MyCard.Core.Cards
         /// </summary>
         public IReadOnlyList<int> DuplicateLines { get; }
 
-        private static readonly int[] NoDuplicateLines = [];
+        private static readonly int[] NoDuplicateLines = Array.Empty<int>();
 
         private ParseError(
             int lineNumber,
@@ -113,7 +113,10 @@ namespace MyCard.Core.Cards
         public static ParseError ForField(
             int lineNumber, string? cardId, string fieldName, ParseErrorKind kind)
         {
-            ArgumentNullException.ThrowIfNull(fieldName);
+            if (fieldName == null)
+            {
+                throw new ArgumentNullException(nameof(fieldName));
+            }
 
             if (kind == ParseErrorKind.DuplicateId)
             {
@@ -131,9 +134,18 @@ namespace MyCard.Core.Cards
         public static ParseError Duplicate(
             string cardId, string fieldName, IReadOnlyList<int> occurrenceLines)
         {
-            ArgumentNullException.ThrowIfNull(cardId);
-            ArgumentNullException.ThrowIfNull(fieldName);
-            ArgumentNullException.ThrowIfNull(occurrenceLines);
+            if (cardId == null)
+            {
+                throw new ArgumentNullException(nameof(cardId));
+            }
+            if (fieldName == null)
+            {
+                throw new ArgumentNullException(nameof(fieldName));
+            }
+            if (occurrenceLines == null)
+            {
+                throw new ArgumentNullException(nameof(occurrenceLines));
+            }
 
             if (occurrenceLines.Count < 2)
             {

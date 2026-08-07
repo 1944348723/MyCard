@@ -39,7 +39,7 @@
     - 校验缺字段、数值越界、枚举非法、重复卡牌 ID（列出各次出现行号）、Spell/Hero_Power 效果脚本引用非空、效果脚本已注册
     - _Requirements: 1.4, 1.5, 1.6, 1.7, 1.12_
 
-  - [ ] 2.3 实现 Card_Serializer 规范化输出
+  - [x] 2.3 实现 Card_Serializer 规范化输出
     - 按 `cardId` 升序、固定键顺序输出；仅输出适用字段；数字无前导零、字符串最小转义
     - _Requirements: 1.8_
 

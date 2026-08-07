@@ -55,7 +55,10 @@ namespace MyCard.Core.Cards
 
         public ParseOutcome Parse(string text)
         {
-            ArgumentNullException.ThrowIfNull(text);
+            if (text == null)
+            {
+                throw new ArgumentNullException(text);
+            }
 
             var errors = new List<ParseError>();
             var candidates = new List<CardDefinition>();
@@ -571,8 +574,11 @@ namespace MyCard.Core.Cards
         /// </summary>
         private static string[] SplitLines(string text)
         {
+            // 移除开头BOM
             string body = text.Length > 0 && text[0] == '\uFEFF' ? text.Substring(1) : text;
+
             string[] lines = body.Split('\n');
+            // 移除末尾'\r'
             for (int i = 0; i < lines.Length; i++)
             {
                 string line = lines[i];
@@ -591,9 +597,8 @@ namespace MyCard.Core.Cards
         /// </summary>
         private static bool IsIgnorable(string line)
         {
-            for (int i = 0; i < line.Length; i++)
+            foreach (char c in line)
             {
-                char c = line[i];
                 if (char.IsWhiteSpace(c))
                 {
                     continue;
