@@ -71,7 +71,7 @@
     - _Requirements: 1.10_
 
 - [ ] 3. 实现套牌模型、校验与套牌码
-  - [ ] 3.1 实现 Deck 与 Deck_Validator
+  - [x] 3.1 实现 Deck 与 Deck_Validator
     - 在 `Core/Decks` 实现 `Deck`、`DeckEntry`、`Collection`
     - 实现 `IDeckValidator`：`IsLegal`/`IsIncomplete`/`IsPlayable` 与 `Violations` 类别集合
     - 实现费用曲线（9 区间）与剩余可添加张数统计
