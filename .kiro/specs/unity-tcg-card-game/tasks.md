@@ -77,7 +77,7 @@
     - 实现费用曲线（9 区间）与剩余可添加张数统计
     - _Requirements: 3.1, 3.2, 3.3, 3.4, 3.5, 3.7, 3.9_
 
-  - [ ] 3.2 实现 Deck_Code_Codec
+  - [x] 3.2 实现 Deck_Code_Codec
     - 编码：版本 + 职业 varint + 卡池指纹 4 字节 + 条目数 + (序号差值, 份数) varint 对 → Base64Url（无填充）
     - 解码：返回 `TooLong`/`NonAsciiChar`/`BadBase64`/`BadVersion`/`UnknownHeroClass`/`PoolMismatch`/`UnknownCardOrdinal`/`ViolatesDeckRules` 失败类别
     - _Requirements: 3.10, 3.12_
@@ -91,7 +91,7 @@
     - **Property 7: 套牌码往返一致性与长度上限**
     - **Validates: Requirements 3.10, 3.11**
 
-  - [ ] 3.5* 为套牌码导入失败分类编写属性测试
+  - [x] 3.5* 为套牌码导入失败分类编写属性测试
     - **Property 8: 套牌码导入失败分类与编辑内容保留**
     - **Validates: Requirements 3.12**
     - 实现 `DeckCodeCorruptionGen`，破坏类型与失败类别一一对应
