@@ -96,7 +96,7 @@
     - **Validates: Requirements 3.12**
     - 实现 `DeckCodeCorruptionGen`，破坏类型与失败类别一一对应
 
-- [ ] 4. 检查点 - 确认卡牌与套牌层测试通过
+- [x] 4. 检查点 - 确认卡牌与套牌层测试通过
   - Ensure all tests pass, ask the user if questions arise.
 
 - [ ] 5. 实现对局状态与开局流程

@@ -23,6 +23,23 @@
              Exclude="../../Assets/Scripts/AI/**/Editor/**/*.cs" />
   </ItemGroup>
 
+  <!--
+    Ships the REAL card data file into the test output so the card pool scale example test
+    asserts against the same bytes a player build loads, not against a fixture copy that
+    could drift from it (Requirement 1.10).
+
+    Copied rather than located by walking up from the test assembly at run time: the copy
+    is resolved by MSBuild from the project directory, so it does not care what the working
+    directory is, and Link fixes where it lands in bin/ regardless of the file living
+    outside this project's cone. PreserveNewest keeps an edited card file from being tested
+    through a stale copy.
+  -->
+  <ItemGroup>
+    <None Include="../../Assets/StreamingAssets/CardData/cards.jsonl"
+          Link="CardData/cards.jsonl"
+          CopyToOutputDirectory="PreserveNewest" />
+  </ItemGroup>
+
   <ItemGroup>
     <PackageReference Include="Microsoft.NET.Test.Sdk" Version="17.12.0" />
     <PackageReference Include="Newtonsoft.Json" Version="13.0.3" />
