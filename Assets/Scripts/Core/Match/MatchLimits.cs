@@ -28,6 +28,18 @@ namespace MyCard.Core.Match
         public const int HeroStartingHealth = 30;
 
         /// <summary>
+        /// The first player draws 3 cards at the start of the match (Requirement 4.4).
+        /// </summary>
+        public const int FirstPlayerOpeningDrawCount = 3;
+
+        /// <summary>
+        /// The second player draws 4 cards at the start of the match (Requirement 4.4), and
+        /// additionally receives the mana crystal compensation card, which is not drawn from
+        /// the draw pile (Requirement 4.5).
+        /// </summary>
+        public const int SecondPlayerOpeningDrawCount = 4;
+
+        /// <summary>
         /// The instance ID of <see cref="PlayerSide.First"/>'s hero. Heroes get reserved IDs
         /// because an action targeting a hero carries its instance ID like any other target
         /// (see <c>PlayerAction.TargetInstanceId</c>), so heroes and cards must share one ID
@@ -71,6 +83,24 @@ namespace MyCard.Core.Match
             }
 
             return side == PlayerSide.First ? FirstHeroInstanceId : SecondHeroInstanceId;
+        }
+
+        /// <summary>
+        /// How many cards <paramref name="side"/> draws at the start of the match: 3 for the
+        /// first player and 4 for the second (Requirement 4.4). The second player's mana
+        /// crystal compensation card is not counted here, because it is not drawn from the
+        /// draw pile (Requirement 4.5).
+        /// </summary>
+        public static int OpeningDrawCountOf(PlayerSide side)
+        {
+            if (!IsDefinedPlayerSide(side))
+            {
+                throw new ArgumentOutOfRangeException(nameof(side), side, "Undefined player side.");
+            }
+
+            return side == PlayerSide.First
+                ? FirstPlayerOpeningDrawCount
+                : SecondPlayerOpeningDrawCount;
         }
 
         /// <summary>Whether <paramref name="instanceId"/> is one of the reserved hero IDs.</summary>

@@ -54,6 +54,38 @@ namespace MyCard.Core.Cards
     /// </remarks>
     public sealed class CardDefinition
     {
+        public string CardId { get; }
+        public string Name { get; }
+        public string Text { get; }
+        public int ManaCost { get; }
+
+        public CardType Type { get; }
+        public Rarity Rarity { get; }
+        public HeroClass Class { get; }
+
+        /// <summary>
+        /// non-empty for Spell and HeroPower
+        /// The parser also checks it resolves against
+        /// <c>IEffectScriptRegistry</c> (Requirement 1.7).
+        /// </summary>
+        public string EffectScriptRef { get; }
+
+        /// <summary>0..99 for Minion and Weapon; null otherwise.</summary>
+        public int? BaseAttack { get; }
+
+        /// <summary>1..99 for Minion; null otherwise.</summary>
+        public int? BaseHealth { get; }
+
+        /// <summary>1..99 for Weapon; null otherwise.</summary>
+        public int? Durability { get; }
+
+        /// <summary>
+        /// The legal target set rule declared by the effect script. Left as
+        /// <see cref="TargetRule.None"/> until the effect script registry resolves the
+        /// reference, because the card data file describes the reference, not the rule.
+        /// </summary>
+        public TargetRule TargetRule { get; }
+        
         public CardDefinition(
             string cardId,
             string name,
@@ -157,38 +189,6 @@ namespace MyCard.Core.Cards
             TargetRule = targetRule;
         }
 
-        /// <summary>unique within the pool.</summary>
-        public string CardId { get; }
-        public string Name { get; }
-        public string Text { get; }
-        public int ManaCost { get; }
-
-        public CardType Type { get; }
-        public Rarity Rarity { get; }
-        public HeroClass Class { get; }
-
-        /// <summary>
-        /// non-empty for Spell and HeroPower
-        /// The parser also checks it resolves against
-        /// <c>IEffectScriptRegistry</c> (Requirement 1.7).
-        /// </summary>
-        public string EffectScriptRef { get; }
-
-        /// <summary>0..99 for Minion and Weapon; null otherwise.</summary>
-        public int? BaseAttack { get; }
-
-        /// <summary>1..99 for Minion; null otherwise.</summary>
-        public int? BaseHealth { get; }
-
-        /// <summary>1..99 for Weapon; null otherwise.</summary>
-        public int? Durability { get; }
-
-        /// <summary>
-        /// The legal target set rule declared by the effect script. Left as
-        /// <see cref="TargetRule.None"/> until the effect script registry resolves the
-        /// reference, because the card data file describes the reference, not the rule.
-        /// </summary>
-        public TargetRule TargetRule { get; }
 
         /// <summary>
         /// Returns a copy carrying <paramref name="targetRule"/>. Used when the effect

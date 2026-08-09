@@ -8,16 +8,17 @@ namespace MyCard.Core.Tests.Fakes
     /// Builds <see cref="GameState"/> fixtures for the match state tests.
     /// </summary>
     /// <remarks>
-    /// Hand-assembled rather than produced by <c>CreateMatch</c>, which does not exist yet
-    /// (task 5.2). These fixtures therefore reach past the engine and write zones directly,
-    /// which is exactly what the invariant checker has to cope with: its whole job is to
-    /// catch a state some code path assembled wrongly.
+    /// Hand-assembled rather than produced by <c>MatchFactory.CreateMatch</c> on purpose:
+    /// these fixtures reach past the engine and write zones directly, including states no
+    /// legal play could reach, which is exactly what the invariant checker has to cope with.
+    /// Its whole job is to catch a state some code path assembled wrongly. Opening states
+    /// built the legitimate way are covered by <c>MatchFactoryTests</c>.
     /// </remarks>
     internal static class MatchStates
     {
         public const string MinionCardId = "neutral_river_croc";
         public const string SpellCardId = "mage_fireball";
-        public const string CoinCardId = "neutral_the_coin";
+        public const string CoinCardId = MatchCards.CoinCardId;
         public const string FirstHeroPowerCardId = "warrior_armor_up";
         public const string SecondHeroPowerCardId = "mage_fireblast";
 

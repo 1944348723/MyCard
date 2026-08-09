@@ -105,7 +105,7 @@
     - 实现 `Clone()`、`StructuralEquals()` 与 `StateInvariants.Check()`
     - _Requirements: 7.13_
 
-  - [ ] 5.2 实现 CreateMatch 开局初始化
+  - [x] 5.2 实现 CreateMatch 开局初始化
     - 创建双方 Hero（30/30/护甲 0、职业对应 Hero_Power）、法力上限与可用法力置 0
     - 展开 Deck 为 30 张带唯一实例 ID 的 Card_Instance，以 `MatchRandom` 洗牌生成 Draw_Pile
     - 50% 概率选先手方；先手抽 3 张、后手抽 4 张；向后手加入法力水晶补偿卡（不取自 Draw_Pile）
