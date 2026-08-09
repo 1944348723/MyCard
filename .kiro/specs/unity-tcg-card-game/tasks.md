@@ -100,7 +100,7 @@
   - Ensure all tests pass, ask the user if questions arise.
 
 - [ ] 5. 实现对局状态与开局流程
-  - [ ] 5.1 实现 Game_State 数据结构
+  - [x] 5.1 实现 Game_State 数据结构
     - 在 `Core/Match` 实现 `CardInstance`、`HeroState`、`PlayerState`（含 `AvailableMana`/`BonusMana` 分离）、`GameState`
     - 实现 `Clone()`、`StructuralEquals()` 与 `StateInvariants.Check()`
     - _Requirements: 7.13_
