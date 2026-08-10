@@ -244,7 +244,7 @@ namespace MyCard.Core.Tests.Examples
         }
 
         [Fact]
-        public void An_Action_Phase_Input_Is_Not_Approved_By_Default()
+        public void An_Action_Phase_Input_Is_Judged_But_Cannot_Yet_Be_Applied()
         {
             RulesEngine engine = RulesEngine.StartMatch(MatchSetups.Setup());
             Assert.True(
@@ -254,14 +254,25 @@ namespace MyCard.Core.Tests.Examples
                     .Accepted);
             Assert.Equal(MatchPhase.Action, engine.State.Phase);
 
-            // Guards the seam task 6.2 fills: until the action phase validator exists, an input it
-            // would own must not slip through as legal. Delete this test when 6.2 lands and judges
-            // the turn countdown properly (Requirement 5.10).
+            // Task 6.2 landed, so the validator judges action-phase inputs rather than refusing to
+            // look at them. The turn countdown has not been started yet — the turn loop of task 6.3
+            // starts it after the turn start steps (Requirement 5.10) — so reporting it as reached
+            // is premature.
+            ApplyResult premature = engine.Apply(
+                MatchInput.OfTimer(
+                    60_000L, new TimerExpiry(TimerKind.TurnDeadline, PlayerSide.First)));
+            Assert.False(premature.Accepted);
+            Assert.Equal(RejectReason.TimerNotDue, premature.Reason);
+
+            // Guards the seam tasks 6.3 to 6.5 fill: an input the validator now accepts reaches a
+            // mutator that cannot yet perform it. Delete this assertion when the turn loop lands.
             Assert.Throws<NotImplementedException>(
                 () => engine.Apply(
-                    MatchInput.OfTimer(
-                        60_000L, new TimerExpiry(TimerKind.TurnDeadline, PlayerSide.First))));
+                    MatchInput.OfAction(
+                        40_000L,
+                        new PlayerAction(ActionKind.EndTurn, PlayerSide.First, 1))));
 
+            // Neither input moved the match on.
             Assert.Equal(MatchLimits.MulliganDurationMs, engine.State.MatchClockMs);
         }
 

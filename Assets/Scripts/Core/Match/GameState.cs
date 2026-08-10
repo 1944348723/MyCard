@@ -30,6 +30,27 @@ namespace MyCard.Core.Match
         public MatchRandom Random { get; }
         public PlayerState First { get; }
         public PlayerState Second { get; }
+
+        /// <summary>
+        /// The card definitions this match is played against: the pool both decks were built
+        /// from, plus the cards the engine mints itself.
+        /// </summary>
+        /// <remarks>
+        /// <para>
+        /// A rule cannot judge an action from the instances alone. A card in hand carries its
+        /// current attack and health but not its mana cost or its declared legal target set, and
+        /// Requirements 5.7, 7.3 and 7.4 are all stated against those. So the state carries the
+        /// lookup rather than every rule being handed a pool separately.
+        /// </para>
+        /// <para>
+        /// Static for the whole match and shared by every clone: it is what the match is played
+        /// against, not part of what changes as it is played. Hence it is excluded from
+        /// <see cref="StructuralEquals"/> — a replay reconstructs the state from the same setup
+        /// and therefore the same pool, so comparing catalogs would assert something the setup
+        /// already fixes.
+        /// </para>
+        /// </remarks>
+        public ICardCatalog Catalog { get; }
         public MatchPhase Phase { get; internal set; }
         public PlayerSide CurrentTurn { get; internal set; }
 
@@ -55,7 +76,18 @@ namespace MyCard.Core.Match
         private int _nextInstanceId;
         private int _nextZoneEntrySeq;
 
-        public GameState(string matchId, MatchRandom random, PlayerState first, PlayerState second)
+        /// <param name="catalog">
+        /// The card definitions this match is played against. Defaults to
+        /// <see cref="MatchCardCatalog.Empty"/>, which holds only the engine-minted cards — good
+        /// enough for a state that is never asked to judge an action, while a state built through
+        /// <see cref="MyCard.Core.Rules.MatchFactory"/> always gets the real pool.
+        /// </param>
+        public GameState(
+            string matchId,
+            MatchRandom random,
+            PlayerState first,
+            PlayerState second,
+            ICardCatalog? catalog = null)
         {
             if (string.IsNullOrWhiteSpace(matchId))
             {
@@ -93,6 +125,7 @@ namespace MyCard.Core.Match
             Random = random;
             First = first;
             Second = second;
+            Catalog = catalog ?? MatchCardCatalog.Empty;
             Phase = MatchPhase.Mulligan;
             CurrentTurn = PlayerSide.First;
             TurnNumber = 0;
@@ -109,6 +142,10 @@ namespace MyCard.Core.Match
             Random = source.Random.Clone();
             First = source.First.Clone();
             Second = source.Second.Clone();
+
+            // Shared, not copied: the catalog is immutable static card data, so a clone that
+            // duplicated it would only cost memory.
+            Catalog = source.Catalog;
             Phase = source.Phase;
             CurrentTurn = source.CurrentTurn;
             TurnNumber = source.TurnNumber;

@@ -78,7 +78,8 @@ namespace MyCard.Core.Rules
                 PlayerSide.Second,
                 new HeroState(PlayerSide.Second, deckOfSecond.Class, heroPowerOfSecond));
 
-            var state = new GameState(setup.MatchId, random, first, second);
+            var state = new GameState(
+                setup.MatchId, random, first, second, new MatchCardCatalog(setup.Pool));
 
             FillDrawPile(state, sideOfPlayerA, setup.DeckA, setup.Pool);
             FillDrawPile(state, sideOfPlayerB, setup.DeckB, setup.Pool);

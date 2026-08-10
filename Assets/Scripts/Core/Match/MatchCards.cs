@@ -24,12 +24,7 @@ namespace MyCard.Core.Match
     /// </remarks>
     public static class MatchCards
     {
-        /// <summary>The card ID carried by the mana crystal compensation card.</summary>
         public const string CoinCardId = "neutral_the_coin";
-
-        /// <summary>
-        /// The compensation card costs 0 mana to play.
-        /// </summary>
         public const int CoinManaCost = 0;
 
         /// <summary>
@@ -38,11 +33,6 @@ namespace MyCard.Core.Match
         /// </summary>
         public const string CoinEffectScriptRef = "spell.neutral.the_coin";
 
-        /// <summary>
-        /// The definition of the compensation card, for hosts that need its name, cost and
-        /// text in order to display it. The rules engine itself only needs
-        /// <see cref="CoinCardId"/>.
-        /// </summary>
         public static CardDefinition CoinDefinition()
         {
             return new CardDefinition(
