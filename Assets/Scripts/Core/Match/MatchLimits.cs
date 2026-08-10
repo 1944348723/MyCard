@@ -40,6 +40,17 @@ namespace MyCard.Core.Match
         public const int SecondPlayerOpeningDrawCount = 4;
 
         /// <summary>
+        /// The replacement phase runs a 30 second countdown (Requirements 4.6, 4.8), in
+        /// milliseconds to match <see cref="GameState.MatchClockMs"/>.
+        /// </summary>
+        /// <remarks>
+        /// Named here rather than written at the one place the countdown is opened, because the
+        /// mulligan rules, the client's countdown display and the test generators all have to
+        /// agree on it; a literal at the call site is how those three drift apart.
+        /// </remarks>
+        public const long MulliganDurationMs = 30_000L;
+
+        /// <summary>
         /// The instance ID of <see cref="PlayerSide.First"/>'s hero. Heroes get reserved IDs
         /// because an action targeting a hero carries its instance ID like any other target
         /// (see <c>PlayerAction.TargetInstanceId</c>), so heroes and cards must share one ID

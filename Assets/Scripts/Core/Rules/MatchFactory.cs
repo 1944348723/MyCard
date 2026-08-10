@@ -23,9 +23,10 @@ namespace MyCard.Core.Rules
     /// sequence. Nothing here reads a clock, a GUID or a global random source.
     /// </para>
     /// <para>
-    /// The state comes back in <see cref="MatchPhase.Mulligan"/> with turn number 0. Opening
-    /// the 30 second mulligan countdown and ending the phase belong to the mulligan rules
-    /// (Requirements 4.6, 4.8), so <see cref="GameState.PhaseDeadlineMs"/> is still 0 here.
+    /// <see cref="RulesEngine.CreateMatch(MatchSetup)"/> composes the two, so the factory knows
+    /// nothing about the phase rules and the phase rules know nothing about the factory.
+    /// Consequently the state this returns is not yet ready to receive inputs — go through the
+    /// engine rather than calling this directly.
     /// </para>
     /// </remarks>
     public static class MatchFactory

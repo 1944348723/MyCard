@@ -385,7 +385,8 @@ public enum RejectReason
     None, NotYourTurn, NotInActionPhase, TurnAlreadyEnded, MatchFinished,
     InsufficientMana, BoardFull, HandNotContainCard, InvalidBoardIndex,
     InvalidTarget, MustAttackTaunt, AttackerCannotAttack, TargetIsOwn,
-    HeroPowerAlreadyUsed, IllegalMulligan, MulliganAlreadySubmitted, UnknownInstance
+    HeroPowerAlreadyUsed, IllegalMulligan, MulliganAlreadySubmitted, UnknownInstance,
+    TimerNotDue
 }
 
 public interface ILegalActionEnumerator
@@ -395,6 +396,8 @@ public interface ILegalActionEnumerator
     IReadOnlyList<PlayerAction> Enumerate(GameState state, PlayerSide side);
 }
 ```
+
+宿主把倒计时提前上报属于宿主缺陷而非玩家操作错误，单独一个取值以免与「未进入行动阶段」混淆；对三种 `TimerKind` 通用。
 
 `Apply` 的实现骨架保证「拒绝即不变」：
 

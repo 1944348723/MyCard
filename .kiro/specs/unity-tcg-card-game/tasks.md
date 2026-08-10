@@ -111,7 +111,7 @@
     - 50% 概率选先手方；先手抽 3 张、后手抽 4 张；向后手加入法力水晶补偿卡（不取自 Draw_Pile）
     - _Requirements: 4.1, 4.2, 4.3, 4.4, 4.5_
 
-  - [ ] 5.3 实现替换阶段
+  - [x] 5.3 实现替换阶段
     - 开启 30 秒倒计时（`PhaseDeadlineMs`）；校验替换提交合法性（属于本方 Hand、非补偿卡、无重复、未重复提交）
     - 合法提交：放回 Draw_Pile → 重洗 → 补抽等量卡；超时视为替换 0 张
     - 阶段结束条件（双方提交或倒计时到达）后设回合归属为先手方、回合计数为 1；阶段内拒绝除替换与投降外的操作
@@ -126,7 +126,7 @@
     - **Validates: Requirements 4.6, 4.7, 4.8, 4.10**
 
 - [ ] 6. 实现规则引擎主循环与战斗规则
-  - [ ] 6.1 实现引擎输入契约与 Apply 骨架
+  - [x] 6.1 实现引擎输入契约与 Apply 骨架
     - 在 `Core/Rules` 实现 `ActionKind`、`PlayerAction`、`TimerExpiry`、`MatchInput`、`ApplyResult`、`RejectReason`
     - 实现 `Apply`：在 `Clone()` 上试算 → 校验 → 变更 → 效果结算 → 死亡收敛 → 胜负判定 → 不变量断言 → 换入
     - _Requirements: 10.3_
